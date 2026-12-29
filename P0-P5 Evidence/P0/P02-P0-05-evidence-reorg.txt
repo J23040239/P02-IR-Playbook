@@ -1,0 +1,13 @@
+=== REORGANIZED EVIDENCE TREE ===
+P0-P5 Evidence
+├── P0
+│   ├── P02-P0-01-env-versions.txt
+│   ├── P02-P0-02-repo-tree.txt
+│   └── P02-P0-04-validators.txt
+├── P1
+├── P2
+├── P3
+├── P4
+└── P5
+
+7 directories, 3 files
