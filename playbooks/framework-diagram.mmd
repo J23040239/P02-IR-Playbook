@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph NIST["NIST SP 800-61r2"]
+        N1["Preparation (3.2)"]
+        N2["Detection & Analysis (3.3)"]
+        N3["Containment, Eradication & Recovery (3.4)"]
+        N4["Post-Incident Activity (3.5)"]
+    end
+
+    subgraph PICERL["SANS PICERL Lifecycle"]
+        P1["Preparation"]
+        P2["Identification"]
+        P3["Containment"]
+        P4["Eradication"]
+        P5["Recovery"]
+        P6["Lessons Learned"]
+    end
+
+    P1 --> P2 --> P3 --> P4 --> P5 --> P6
+    P6 -. "update playbook & detections" .-> P1
+
+    N1 --- P1
+    N2 --- P2
+    N3 --- P3
+    N3 --- P4
+    N3 --- P5
+    N4 --- P6
