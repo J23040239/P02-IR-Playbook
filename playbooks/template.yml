@@ -1,0 +1,81 @@
+---
+# Reusable Incident Response Playbook Schema
+# Framework: NIST SP 800-61r2 + SANS PICERL
+# Version: 1.0.0
+
+playbook_id: PB-XX-000
+version: "1.0.0"
+scenario: "Short scenario name"
+severity_default: "P3"
+owner: "SOC Analyst / Incident Commander"
+
+trigger:
+  sources:
+    - "SIEM alert / Email gateway / EDR / User report"
+  conditions:
+    - "Describe exact alert logic or observable condition"
+
+stakeholders:
+  incident_commander: "Name / Role"
+  soc_analyst: "Name / Role"
+  network_team: "Name / Role"
+  endpoint_team: "Name / Role"
+  legal_compliance: "Name / Role"
+
+escalation:
+  p1_critical: "Notify IC + CISO within 15 min"
+  p2_high: "Notify IC within 30 min"
+  p3_medium: "Notify SOC lead within 2 hours"
+  p4_low: "Create ticket for next business day"
+
+preparation:
+  - id: PREP-01
+    action: "Confirm access to logging/EDR/SIEM and contact list"
+    evidence: "access check screenshot / log query"
+
+identification:
+  - id: ID-01
+    action: "Validate alert and record initial indicators"
+    evidence: "alert screenshot, IOC list"
+  - id: ID-02
+    action: "Determine scope (users, hosts, accounts)"
+    evidence: "scope table"
+
+containment:
+  - id: CON-01
+    action: "Isolate affected host or disable compromised account"
+    evidence: "EDR isolate screenshot / IAM change log"
+  - id: CON-02
+    action: "Block malicious IOCs at perimeter"
+    evidence: "firewall/proxy block entry"
+
+eradication:
+  - id: ERD-01
+    action: "Remove malicious artifacts / revoke sessions"
+    evidence: "removal log / credential reset confirmation"
+
+recovery:
+  - id: REC-01
+    action: "Restore from known-good backup and verify integrity"
+    evidence: "restore log, hash comparison"
+  - id: REC-02
+    action: "Monitor for recurrence for 24-48h"
+    evidence: "monitoring query output"
+
+lessons_learned:
+  - id: LL-01
+    action: "Document timeline, root cause, and detection gaps"
+    evidence: "post-incident report link"
+  - id: LL-02
+    action: "Update playbook/detections/controls and commit to Git"
+    evidence: "git commit hash"
+
+evidence_requirements:
+  hash_algorithm: "SHA256"
+  required_artifacts:
+    - "initial_alert"
+    - "ioc_list"
+    - "containment_log"
+    - "eradication_log"
+    - "recovery_log"
+    - "final_report"
