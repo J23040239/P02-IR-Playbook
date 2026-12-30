@@ -1,0 +1,69 @@
+=== P4 FINAL REPO SNAPSHOT ===
+Date (UTC): Wed 30 Dec 03:11:00 UTC 2026
+
+=== GIT LOG (ALL COMMITS) ===
+9d69588 (HEAD -> main) docs(p4): add repository README with playbook overview and validation summary
+c12f658 (tag: p3-complete, origin/main) docs(p3): add P3 validation text hash manifest
+a0c7a5d feat(p3): add phishing header analysis and controlled ransomware simulation validation
+a49903b (tag: p2-complete) docs(p2): add P2 combined playbook summary and text hash manifest
+b0fdc34 feat(p2): add PB-05 cloud misconfiguration playbook (all 5 scenarios complete)
+df742cb feat(p2): add PB-04 malware on endpoint playbook
+01a312f feat(p2): add PB-03 ransomware detection and containment playbook
+e2f80bf feat(p2): add PB-02 compromised credentials playbook
+ca437e2 feat(p2): add .yamllint config and PB-01 phishing analysis playbook
+4c48ed2 (tag: p1-complete) docs(p1): refresh P1 hash manifest with diagram artifact
+dcf19d4 docs(p1): add NIST/PICERL lifecycle mapping diagram
+3097e27 docs(p1): add corrected P1 text artifact hash manifest
+68cabaa feat(p1): add NIST/PICERL framework mapping and reusable YAML playbook template
+c2ae724 (tag: p0-complete) docs(p0): capture pre-flight environment, validators, repo tree, and P0 hash manifest
+1bbb753 chore(p0): initialize P02 incident response playbook repo skeleton
+
+=== GIT TAGS ===
+p0-complete
+p1-complete
+p2-complete
+p3-complete
+
+=== REPO TREE (excluding .git) ===
+.
+├── .gitignore
+├── P0-P5 Evidence
+│   ├── P0
+│   │   ├── P02-P0-01-env-versions.txt
+│   │   ├── P02-P0-02-repo-tree.txt
+│   │   ├── P02-P0-04-validators.txt
+│   │   ├── P02-P0-05-evidence-reorg.txt
+│   │   └── P02-P0-hashes.txt
+│   ├── P1
+│   │   ├── P02-P1-01-framework-and-template.txt
+│   │   ├── P02-P1-02-framework-diagram.txt
+│   │   └── P02-P1-hashes.txt
+│   ├── P2
+│   │   ├── P02-P2-01-pb01-phishing.txt
+│   │   ├── P02-P2-02-pb02-compromised-creds.txt
+│   │   ├── P02-P2-03-pb03-ransomware.txt
+│   │   ├── P02-P2-04-pb04-malware-endpoint.txt
+│   │   ├── P02-P2-05-pb05-cloud-misconfig.txt
+│   │   ├── P02-P2-06-all-playbooks-summary.txt
+│   │   └── P02-P2-hashes.txt
+│   ├── P3
+│   │   ├── P02-P3-01-schema-validation.txt
+│   │   ├── P02-P3-02-phishing-header-analysis.txt
+│   │   ├── P02-P3-03-ransomware-simulation.txt
+│   │   └── P02-P3-hashes.txt
+│   ├── P4
+│   │   └── P02-P4-02-final-repo-snapshot.txt
+│   └── P5
+├── playbooks
+│   ├── framework-diagram.mmd
+│   ├── FRAMEWORK-MAPPING.md
+│   ├── playbook.yml
+│   └── template.yml
+├── README.md
+├── report
+├── simulations
+│   ├── phishing-sim.eml
+│   └── ransomware-sim.sh
+└── .yamllint
+
+11 directories, 29 files
