@@ -1,0 +1,91 @@
+=== YAMLLINT (all documents) ===
+yamllint exit code: 0
+
+=== PB-03 FULL BLOCK ===
+playbook_id: PB-03-003
+version: "1.0.0"
+scenario: "Ransomware Detection & Containment"
+severity_default: "P1"
+owner: "Incident Commander / SOC Lead"
+trigger:
+  sources:
+    - "EDR alert: mass file modification / encryption behavior"
+    - "SIEM alert: shadow copy deletion / vssadmin abuse"
+    - "User report: files renamed with ransomware extension or ransom note"
+  conditions:
+    - "Rapid creation of files with unfamiliar extensions in shared folders"
+    - "Ransom note dropped on endpoint or network share"
+    - "High volume of file writes or volume shadow copy deletion observed"
+stakeholders:
+  incident_commander: "SOC Lead / Incident Commander"
+  soc_analyst: "Tier 2 / Tier 3 Analyst"
+  network_team: "Network Isolation Administrator"
+  endpoint_team: "Endpoint / Systems Administrator"
+  legal_compliance: "Legal / Compliance (breach notification assessment)"
+  executive: "CISO / Executive Sponsor"
+escalation:
+  p1_critical: "Immediate bridge with IC + CISO + Legal within 15 min"
+  p2_high: "Notify IC + CISO within 30 min if isolated host encrypted"
+  p3_medium: "Notify SOC lead within 2 hours for suspicious encryption-like behavior"
+  p4_low: "Create ticket for next business day if confirmed false positive"
+preparation:
+  - id: PREP-RW-01
+    action: "Confirm offline/immutable backup availability and restore test procedure"
+    evidence: "backup catalog screenshot / restore test log"
+  - id: PREP-RW-02
+    action: "Verify EDR isolation capability and out-of-band incident comms channel"
+    evidence: "EDR isolation test record"
+identification:
+  - id: ID-RW-01
+    action: "Identify encrypted file extensions, ransom note names, and affected hosts/shares"
+    evidence: "file listing, ransom note SHA256"
+  - id: ID-RW-02
+    action: "Collect EDR process tree, command lines, and parent process of encryption activity"
+    evidence: "EDR process tree export"
+  - id: ID-RW-03
+    action: "Determine initial access vector (phishing, RDP, VPN, vulnerable service)"
+    evidence: "SIEM/auth log correlation"
+containment:
+  - id: CON-RW-01
+    action: "Immediately isolate affected hosts from network via EDR or VLAN quarantine"
+    evidence: "EDR isolation screenshot"
+  - id: CON-RW-02
+    action: "Disable compromised accounts and block C2/IOC IPs and domains at perimeter"
+    evidence: "firewall/proxy block log"
+  - id: CON-RW-03
+    action: "Protect and snapshot backups; disable backup service credentials if compromised"
+    evidence: "backup vault access log"
+eradication:
+  - id: ERD-RW-01
+    action: "Identify and remove ransomware binary/persistence from isolated hosts"
+    evidence: "EDR malware removal log"
+  - id: ERD-RW-02
+    action: "Revoke compromised credentials and patch initial access vulnerability"
+    evidence: "patch confirmation / credential reset log"
+recovery:
+  - id: REC-RW-01
+    action: "Restore affected systems from known-good immutable backup and verify file integrity"
+    evidence: "restore log, SHA256 comparison"
+  - id: REC-RW-02
+    action: "Rebuild any host that cannot be cleanly restored; re-enable with enhanced monitoring"
+    evidence: "rebuild log, monitoring dashboard screenshot"
+  - id: REC-RW-03
+    action: "Monitor for re-encryption or lateral movement for 72 hours"
+    evidence: "SIEM monitoring query output"
+lessons_learned:
+  - id: LL-RW-01
+    action: "Document patient-zero, encryption timeline, ransom note hash, and scope"
+    evidence: "incident timeline"
+  - id: LL-RW-02
+    action: "Review backup isolation, EDR tuning, and network segmentation; commit updates to Git"
+    evidence: "git commit hash"
+evidence_requirements:
+  hash_algorithm: "SHA256"
+  required_artifacts:
+    - "ransom_note"
+    - "encrypted_file_list"
+    - "edr_process_tree"
+    - "host_isolation_log"
+    - "ioc_blocklist"
+    - "backup_restore_log"
+    - "final_summary"
