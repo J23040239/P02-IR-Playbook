@@ -1,0 +1,1 @@
+PB-01-001 | Phishing Email Analysis | P3 | PB-02-002 | Compromised Credentials | P2 | PB-03-003 | Ransomware Detection & Containment | P1 | PB-04-004 | Malware on Endpoint | P2 | PB-05-005 | Cloud Misconfiguration / Unauthorized Access | P2
