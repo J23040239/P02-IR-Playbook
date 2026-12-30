@@ -1,0 +1,115 @@
+=== PLAYBOOK.YML (PB-01 Phishing) ===
+---
+# =============================================================================
+# Incident Response Playbook - P02
+# Framework: NIST SP 800-61r2 + SANS PICERL
+# Version: 1.0.0
+# =============================================================================
+
+playbook_id: PB-01-001
+version: "1.0.0"
+scenario: "Phishing Email Analysis"
+severity_default: "P3"
+owner: "SOC Analyst / Incident Commander"
+
+trigger:
+  sources:
+    - "User-reported suspicious email via phishing mailbox"
+    - "Email gateway / Microsoft Defender alert"
+    - "SIEM rule: high-confidence phishing URL or sender"
+  conditions:
+    - "Email contains suspicious link, attachment, or spoofed sender domain"
+    - "User reports unexpected email requesting credentials or payment"
+    - "Multiple recipients receive identical suspicious email"
+
+stakeholders:
+  incident_commander: "SOC Lead"
+  soc_analyst: "Tier 1 / Tier 2 Analyst"
+  network_team: "Email Gateway Administrator"
+  endpoint_team: "Endpoint Support"
+  legal_compliance: "Compliance Officer (if PII/financial data involved)"
+
+escalation:
+  p1_critical: "Notify IC + CISO within 15 min if credential compromise or broad campaign confirmed"
+  p2_high: "Notify IC within 30 min if attachment executed or multiple users affected"
+  p3_medium: "Notify SOC lead within 2 hours for single reported phishing email"
+  p4_low: "Create ticket for next business day if confirmed benign"
+
+preparation:
+  - id: PREP-PH-01
+    action: "Confirm access to email gateway logs, SIEM, and phishing triage mailbox"
+    evidence: "access check screenshot / log query"
+  - id: PREP-PH-02
+    action: "Verify current IOC blocklists and phishing reporting workflow"
+    evidence: "blocklist export / mailbox config"
+
+identification:
+  - id: ID-PH-01
+    action: "Retrieve original email headers (Received, SPF, DKIM, DMARC) and record sender IP, return-path, and subject"
+    evidence: "header analysis output (.eml), screenshot"
+  - id: ID-PH-02
+    action: "Extract and defang all URLs and attachment hashes (SHA256) without clicking or executing"
+    evidence: "URL list, SHA256 hashes"
+  - id: ID-PH-03
+    action: "Search mail logs for all recipients of same sender/subject to determine campaign scope"
+    evidence: "SIEM/email gateway query results"
+  - id: ID-PH-04
+    action: "Check if any recipient clicked link or opened attachment"
+    evidence: "proxy logs / EDR telemetry"
+
+containment:
+  - id: CON-PH-01
+    action: "Quarantine or purge matching emails from all mailboxes"
+    evidence: "gateway quarantine action log"
+  - id: CON-PH-02
+    action: "Block malicious sender domain, IP, URL, and attachment hash at email gateway/proxy"
+    evidence: "blocklist update screenshot"
+  - id: CON-PH-03
+    action: "If credentials entered, force password reset and revoke active sessions for affected users"
+    evidence: "IAM/IdP reset log"
+
+eradication:
+  - id: ERD-PH-01
+    action: "Submit malicious URLs/attachments to sandbox for analysis and confirm IOCs"
+    evidence: "sandbox report"
+  - id: ERD-PH-02
+    action: "Remove any delivered copies from user mailboxes and delete local downloads if executed"
+    evidence: "mailbox purge log / EDR removal log"
+
+recovery:
+  - id: REC-PH-01
+    action: "Confirm affected users can access email normally and no further malicious messages arrive"
+    evidence: "post-containment monitoring screenshot"
+  - id: REC-PH-02
+    action: "Deliver user awareness reminder about phishing reporting"
+    evidence: "awareness email / ticket"
+
+lessons_learned:
+  - id: LL-PH-01
+    action: "Document sender infrastructure, campaign scope, and detection gaps"
+    evidence: "post-incident summary"
+  - id: LL-PH-02
+    action: "Update phishing SIEM rule / gateway filter and commit playbook changes to Git"
+    evidence: "git commit hash"
+
+evidence_requirements:
+  hash_algorithm: "SHA256"
+  required_artifacts:
+    - "raw_email_eml"
+    - "header_analysis_output"
+    - "url_and_attachment_hashes"
+    - "mail_scope_query"
+    - "quarantine_log"
+    - "blocklist_update"
+    - "final_summary"
+
+=== YAMLLINT ===
+yamllint exit code: 0
+
+=== YQ EXTRACT ===
+PB-01-001
+Phishing Email Analysis
+P3
+- "User-reported suspicious email via phishing mailbox"
+- "Email gateway / Microsoft Defender alert"
+- "SIEM rule: high-confidence phishing URL or sender"
