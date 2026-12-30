@@ -1,0 +1,114 @@
+=== YAMLLINT (all 5 documents) ===
+yamllint exit code: 0
+
+=== ALL PLAYBOOKS (unique) ===
+---
+PB-01-001 | Cloud Misconfiguration / Unauthorized Access
+PB-01-001 | Compromised Credentials
+PB-01-001 | Malware on Endpoint
+PB-01-001 | Phishing Email Analysis
+PB-01-001 | Ransomware Detection & Containment
+PB-02-002 | Cloud Misconfiguration / Unauthorized Access
+PB-02-002 | Compromised Credentials
+PB-02-002 | Malware on Endpoint
+PB-02-002 | Phishing Email Analysis
+PB-02-002 | Ransomware Detection & Containment
+PB-03-003 | Cloud Misconfiguration / Unauthorized Access
+PB-03-003 | Compromised Credentials
+PB-03-003 | Malware on Endpoint
+PB-03-003 | Phishing Email Analysis
+PB-03-003 | Ransomware Detection & Containment
+PB-04-004 | Cloud Misconfiguration / Unauthorized Access
+PB-04-004 | Compromised Credentials
+PB-04-004 | Malware on Endpoint
+PB-04-004 | Phishing Email Analysis
+PB-04-004 | Ransomware Detection & Containment
+PB-05-005 | Cloud Misconfiguration / Unauthorized Access
+PB-05-005 | Compromised Credentials
+PB-05-005 | Malware on Endpoint
+PB-05-005 | Phishing Email Analysis
+PB-05-005 | Ransomware Detection & Containment
+
+=== PB-05 FULL BLOCK ===
+playbook_id: PB-05-005
+version: "1.0.0"
+scenario: "Cloud Misconfiguration / Unauthorized Access"
+severity_default: "P2"
+owner: "SOC Analyst / Cloud Security"
+trigger:
+  sources:
+    - "AWS CloudTrail alert: unusual API activity or root account login"
+    - "AWS GuardDuty / Config finding: public S3 bucket or open security group"
+    - "Billing anomaly or unauthorized IAM user/role creation"
+  conditions:
+    - "CloudTrail event from unfamiliar IP/region or root account usage"
+    - "S3 bucket made publicly readable or security group opened to 0.0.0.0/0"
+    - "New IAM access key or policy change not tied to approved change request"
+stakeholders:
+  incident_commander: "SOC Lead / Cloud Incident Commander"
+  soc_analyst: "Tier 2 Analyst"
+  network_team: "Network / Security Group Administrator"
+  endpoint_team: "Cloud Infrastructure / IAM Administrator"
+  legal_compliance: "Compliance Officer (data exposure / privacy assessment)"
+escalation:
+  p1_critical: "Notify IC + CISO + Legal within 15 min if public data exposure or root compromise"
+  p2_high: "Notify IC within 30 min if unauthorized IAM/API activity confirmed"
+  p3_medium: "Notify SOC lead within 2 hours for config drift without active misuse"
+  p4_low: "Create ticket for next business day if confirmed benign drift"
+preparation:
+  - id: PREP-CL-01
+    action: "Confirm read-only access to CloudTrail, Config, GuardDuty, and IAM"
+    evidence: "role/access check screenshot"
+  - id: PREP-CL-02
+    action: "Verify S3 block-public-access baseline and approved security group list"
+    evidence: "baseline config export"
+identification:
+  - id: ID-CL-01
+    action: "Pull CloudTrail events around the alert window (actor, source IP, API, region)"
+    evidence: "CloudTrail event JSON"
+  - id: ID-CL-02
+    action: "Identify affected resource ARN, bucket policy, or security group rule"
+    evidence: "resource config screenshot (redacted account ID)"
+  - id: ID-CL-03
+    action: "Determine whether data was accessed or exfiltrated via S3 access logs / VPC Flow Logs"
+    evidence: "access log query output"
+containment:
+  - id: CON-CL-01
+    action: "Revert misconfiguration: enable S3 Block Public Access / remove 0.0.0.0/0 rule"
+    evidence: "before/after config screenshot"
+  - id: CON-CL-02
+    action: "Disable compromised IAM access keys and revoke active sessions"
+    evidence: "IAM key deactivation log"
+  - id: CON-CL-03
+    action: "Restrict unauthorized role/user permissions or apply deny policy"
+    evidence: "policy change log"
+eradication:
+  - id: ERD-CL-01
+    action: "Delete unauthorized IAM users/keys/roles and rotate credentials"
+    evidence: "IAM cleanup log"
+  - id: ERD-CL-02
+    action: "Review and tighten SCP/bucket policy/security group baseline"
+    evidence: "updated policy JSON"
+recovery:
+  - id: REC-CL-01
+    action: "Validate AWS Config rules pass and re-enable monitoring/alerts"
+    evidence: "AWS Config compliance screenshot"
+  - id: REC-CL-02
+    action: "Monitor CloudTrail/GuardDuty for 48h for recurrence"
+    evidence: "monitoring query output"
+lessons_learned:
+  - id: LL-CL-01
+    action: "Document misconfiguration root cause, exposure window, and data impact"
+    evidence: "post-incident summary"
+  - id: LL-CL-02
+    action: "Add preventative controls (SCP, Config rule, MFA delete) and commit playbook updates"
+    evidence: "git commit hash"
+evidence_requirements:
+  hash_algorithm: "SHA256"
+  required_artifacts:
+    - "cloudtrail_event_json"
+    - "resource_config_redacted"
+    - "access_log_query"
+    - "config_revert_screenshot"
+    - "iam_cleanup_log"
+    - "final_summary"
