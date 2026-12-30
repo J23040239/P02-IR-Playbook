@@ -1,0 +1,98 @@
+=== YAMLLINT (all documents) ===
+yamllint exit code: 0
+
+=== DOCUMENT IDS & SCENARIOS ===
+PB-01-001 | Phishing Email Analysis
+PB-01-001 | Compromised Credentials
+PB-01-001 | Phishing Email Analysis
+PB-01-001 | Compromised Credentials
+---
+PB-02-002 | Phishing Email Analysis
+PB-02-002 | Compromised Credentials
+PB-02-002 | Phishing Email Analysis
+PB-02-002 | Compromised Credentials
+
+=== PB-02 FULL BLOCK ===
+playbook_id: PB-02-002
+version: "1.0.0"
+scenario: "Compromised Credentials"
+severity_default: "P2"
+owner: "SOC Analyst / Incident Commander"
+trigger:
+  sources:
+    - "SIEM alert: SSH brute-force detection (ties to Project 01)"
+    - "Identity provider: impossible travel or anomalous login"
+    - "EDR / CloudTrail: successful login from unfamiliar IP after failed attempts"
+  conditions:
+    - "High volume of failed SSH authentications followed by a successful login"
+    - "Account authentication from new geography or TOR exit node"
+    - "Multiple accounts locked out or password spray pattern observed"
+stakeholders:
+  incident_commander: "SOC Lead"
+  soc_analyst: "Tier 1 / Tier 2 Analyst"
+  network_team: "Network / Firewall Administrator"
+  endpoint_team: "Linux / Endpoint Administrator"
+  legal_compliance: "Compliance Officer (if privileged account compromised)"
+escalation:
+  p1_critical: "Notify IC + CISO within 15 min if domain admin/root or SSH key compromised"
+  p2_high: "Notify IC within 30 min if valid account confirmed accessed"
+  p3_medium: "Notify SOC lead within 2 hours for failed brute-force with no success"
+  p4_low: "Create ticket for next business day for isolated failed attempts"
+preparation:
+  - id: PREP-CC-01
+    action: "Confirm access to auth logs (auth.log / SIEM), IdP logs, and firewall logs"
+    evidence: "access check screenshot / log query"
+  - id: PREP-CC-02
+    action: "Verify MFA enrollment status and break-glass account procedures"
+    evidence: "MFA status export"
+identification:
+  - id: ID-CC-01
+    action: "Identify source IPs, targeted usernames, and authentication timeline"
+    evidence: "auth.log / SIEM query export"
+  - id: ID-CC-02
+    action: "Determine whether any authentication succeeded and which host/account was accessed"
+    evidence: "successful login log line, SHA256 of log excerpt"
+  - id: ID-CC-03
+    action: "Check for lateral movement, new SSH keys, cron jobs, or persistence artifacts"
+    evidence: "authorized_keys diff, crontab output, EDR telemetry"
+containment:
+  - id: CON-CC-01
+    action: "Disable or lock the compromised account and revoke active sessions/tokens"
+    evidence: "IAM/IdP lock log"
+  - id: CON-CC-02
+    action: "Block source IP(s) at firewall / security group and add to threat intel blocklist"
+    evidence: "firewall rule screenshot"
+  - id: CON-CC-03
+    action: "Isolate affected host from network if interactive access is confirmed"
+    evidence: "host isolation log"
+eradication:
+  - id: ERD-CC-01
+    action: "Reset password and rotate SSH keys / API tokens for the affected account"
+    evidence: "credential rotation confirmation"
+  - id: ERD-CC-02
+    action: "Remove unauthorized SSH keys, cron jobs, or persistence mechanisms"
+    evidence: "removal log, before/after diff"
+recovery:
+  - id: REC-CC-01
+    action: "Re-enable account with MFA enforced and monitor for suspicious login for 48h"
+    evidence: "MFA enforcement screenshot, monitoring query"
+  - id: REC-CC-02
+    action: "Confirm legitimate user can authenticate and no unauthorized sessions remain"
+    evidence: "session list output"
+lessons_learned:
+  - id: LL-CC-01
+    action: "Document brute-force source infrastructure, targeted usernames, and detection gaps"
+    evidence: "post-incident summary"
+  - id: LL-CC-02
+    action: "Add fail2ban/rate-limit rule, tune SIEM rule, and commit playbook updates to Git"
+    evidence: "git commit hash"
+evidence_requirements:
+  hash_algorithm: "SHA256"
+  required_artifacts:
+    - "auth_log_excerpt"
+    - "failed_and_successful_login_timeline"
+    - "source_ip_list"
+    - "persistence_check_output"
+    - "account_lock_confirmation"
+    - "credential_rotation_log"
+    - "final_summary"
