@@ -1,0 +1,19 @@
+From: "IT Support <it-support@evil-phish.example>" <it-support@evil-phish.example>
+To: analyst@example.org
+Subject: Urgent: Your password expires today - verify now
+Date: Tue, 29 Dec 2026 09:14:22 +0000
+Message-ID: <20261229091422.123456@evil-phish.example>
+Received: from mail.evil-phish.example (mail.evil-phish.example [198.51.100.45]) by mx.example.org with ESMTPS id abc123 for <analyst@example.org>; Tue, 29 Dec 2026 09:14:23 +0000
+Return-Path: bounce@evil-phish.example
+Authentication-Results: mx.example.org; spf=fail (sender IP is not authorized); dkim=none; dmarc=fail
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: PHPMailer 6.8.0
+
+Dear user,
+
+Your mailbox password will expire in 24 hours.
+Click here to keep your account: http://login-verify.evil-phish.example/reset?token=abc123
+Attachment: invoice_update.html.exe (see attached)
+
+Regards,
+IT Support

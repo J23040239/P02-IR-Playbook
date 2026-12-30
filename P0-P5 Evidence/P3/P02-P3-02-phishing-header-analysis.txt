@@ -1,0 +1,28 @@
+=== FILE HASH ===
+simulations/phishing-sim.eml SHA256: f21a5ae95f48b26da85f944e4aeb8fd59648824060c03f12e3bd05be9d215a11
+
+=== KEY HEADERS ===
+From: "IT Support <it-support@evil-phish.example>" <it-support@evil-phish.example>
+To: analyst@example.org
+Subject: Urgent: Your password expires today - verify now
+Date: Tue, 29 Dec 2026 09:14:22 +0000
+Message-ID: <20261229091422.123456@evil-phish.example>
+Return-Path: bounce@evil-phish.example
+Received: from mail.evil-phish.example (mail.evil-phish.example [198.51.100.45]) by mx.example.org with ESMTPS id abc123 for <analyst@example.org>; Tue, 29 Dec 2026 09:14:23 +0000
+Authentication-Results: mx.example.org; spf=fail (sender IP is not authorized); dkim=none; dmarc=fail
+
+=== EXTRACTED URLS (defanged) ===
+  hxxp://login-verify[.]evil-phish[.]example/reset?token=abc123
+
+=== IOC SUMMARY ===
+Suspicious domain : evil-phish.example
+Sender IP         : 198.51.100.45 (TEST-NET-2 documentation range)
+Return-Path domain: evil-phish.example
+Auth verdict      : SPF=FAIL, DKIM=NONE, DMARC=FAIL
+Attachment name   : invoice_update.html.exe (double extension)
+Credential lure   : /reset?token=abc123 on login-verify.evil-phish.example
+
+=== PLAYBOOK MAPPING ===
+PB-01-001 / ID-PH-01 : header analysis (Received, SPF/DKIM/DMARC) captured
+PB-01-001 / ID-PH-02 : URLs extracted and defanged without clicking
+Verdict              : Malicious phishing email - proceed to containment (CON-PH-01/02)

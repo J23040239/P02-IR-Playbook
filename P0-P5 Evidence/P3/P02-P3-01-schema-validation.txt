@@ -1,0 +1,16 @@
+=== 1. YAMLLINT ===
+yamllint exit code: 0
+
+=== 2. DOCUMENT COUNT & UNIQUE IDS ===
+Total documents: 5
+Unique playbook_ids: 6
+PB-01-001 | Phishing Email Analysis | P3 | PB-02-002 | Compromised Credentials | P2 | PB-03-003 | Ransomware Detection & Containment | P1 | PB-04-004 | Malware on Endpoint | P2 | PB-05-005 | Cloud Misconfiguration / Unauthorized Access | P2
+
+=== 3. REQUIRED TOP-LEVEL KEYS CHECK ===
+Documents validated: 5
+Unique IDs: 5
+SCHEMA CHECK: PASS — all 5 playbooks contain all required keys, 6 PICERL phases with id/action/evidence, and SHA256 requirement.
+schema exit code: 0
+
+=== 4. STEP COUNT PER PLAYBOOK ===
+PB-01-001 | 2 | 4 | 3 | 2 | 2 | 2 | PB-02-002 | 2 | 3 | 3 | 2 | 2 | 2 | PB-03-003 | 2 | 3 | 3 | 2 | 3 | 2 | PB-04-004 | 2 | 4 | 3 | 2 | 2 | 2 | PB-05-005 | 2 | 3 | 3 | 2 | 2 | 2

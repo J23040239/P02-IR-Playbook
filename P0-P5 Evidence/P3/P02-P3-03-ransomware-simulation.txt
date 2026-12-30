@@ -1,0 +1,54 @@
+=== 1. BASELINE FILES (PRE-ENCRYPTION) ===
+total 16
+drwxrwxr-x  2 kali kali 120 Dec 30 03:03 .
+drwxrwxrwt 13 root root 340 Dec 30 03:03 ..
+-rw-rw-r--  1 kali kali  58 Dec 30 03:03 document_1.txt
+-rw-rw-r--  1 kali kali  58 Dec 30 03:03 document_2.txt
+-rw-rw-r--  1 kali kali  58 Dec 30 03:03 document_3.txt
+-rw-rw-r--  1 kali kali  58 Dec 30 03:03 document_4.txt
+
+=== 2. BASELINE SHA256 ===
+4ee7340fae67a7e9f4ca0924000ad8be65c3d248a0af8b169132f3c644da95d1  /tmp/p02_sim/document_1.txt
+c2161efac7471124019b238b6fbd7f3770f56ed9f85bd511fbb9ea33fa7df26b  /tmp/p02_sim/document_2.txt
+2f3007abeb8d01be7933ebf39e9a46852e653757a297c9b05c0446bd09f526d1  /tmp/p02_sim/document_3.txt
+4774bf95dc88339539aab65312e555aae94c0e62fd6058a03dd526c05385b4c3  /tmp/p02_sim/document_4.txt
+
+=== 3. SIMULATED ENCRYPTION ===
+Encrypted -> /tmp/p02_sim/document_1.txt.locked
+Encrypted -> /tmp/p02_sim/document_2.txt.locked
+Encrypted -> /tmp/p02_sim/document_3.txt.locked
+Encrypted -> /tmp/p02_sim/document_4.txt.locked
+
+=== 4. POST-ENCRYPTION STATE ===
+total 20
+drwxrwxr-x  2 kali kali 140 Dec 30 03:03 .
+drwxrwxrwt 13 root root 340 Dec 30 03:03 ..
+-rw-rw-r--  1 kali kali  80 Dec 30 03:03 document_1.txt.locked
+-rw-rw-r--  1 kali kali  80 Dec 30 03:03 document_2.txt.locked
+-rw-rw-r--  1 kali kali  80 Dec 30 03:03 document_3.txt.locked
+-rw-rw-r--  1 kali kali  80 Dec 30 03:03 document_4.txt.locked
+-rw-rw-r--  1 kali kali 376 Dec 30 03:03 pre_hashes.txt
+6f27bab53543852b3a96d61a4f9f136a338f1853df70ea161730240d3e926a56  /tmp/p02_sim/document_1.txt.locked
+ff2cbda64496f66f4d38fa3877d371d3c25482eea83c042b02bdd19d977950e6  /tmp/p02_sim/document_2.txt.locked
+55ab16cc10a172d703552e93e05132b4d828069099cebadf01098279166b27d2  /tmp/p02_sim/document_3.txt.locked
+8fc56e8d4f632fabab65a41d609882e3ea8c5cbce96fb80d636e63cf8ca99c60  /tmp/p02_sim/document_4.txt.locked
+
+=== 5. PB-03 DETECTION MAPPING ===
+EDR-like indicator : rapid .txt -> .txt.locked replacement in /tmp/p02_sim
+Files affected     : 4
+Original .txt left : 0
+PB-03-003 / ID-RW-01  : encrypted extension + affected list captured
+PB-03-003 / CON-RW-01 : simulation confined strictly to /tmp/p02_sim
+PB-03-003 / REC-RW-01 : pre/post hash comparison used for restore validation
+
+=== 6. RESTORE VALIDATION ===
+4ee7340fae67a7e9f4ca0924000ad8be65c3d248a0af8b169132f3c644da95d1  /tmp/p02_sim/restored/document_1.txt
+c2161efac7471124019b238b6fbd7f3770f56ed9f85bd511fbb9ea33fa7df26b  /tmp/p02_sim/restored/document_2.txt
+2f3007abeb8d01be7933ebf39e9a46852e653757a297c9b05c0446bd09f526d1  /tmp/p02_sim/restored/document_3.txt
+4774bf95dc88339539aab65312e555aae94c0e62fd6058a03dd526c05385b4c3  /tmp/p02_sim/restored/document_4.txt
+
+=== 7. PRE vs RESTORED COMPARISON ===
+RESTORE INTEGRITY: PASS
+
+=== 8. CLEANUP ===
+Cleanup: PASS (/tmp/p02_sim removed)
